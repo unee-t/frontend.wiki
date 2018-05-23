@@ -1,1 +1,1 @@
-Welcome to the frontend wiki!
+[[Who can do what]]
