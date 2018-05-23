@@ -9,7 +9,7 @@ Documenting who can do what on the platform
 
 |Role | Case | Comment | Image | Resolve |
 | :---   |     ---:       |     ---:      |          ---: | ---: |
-| Initiating user   | CRH | CR     | CR    | CRU | 
+| Initiating user   | CRH | CR     | HCR    | CRU | 
 | Invited party     | RH | CR       | CR      | |
 | User but not invited |    |        |       | |
 | Public not logged in |    |        |       | | 
