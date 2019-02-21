@@ -2,6 +2,8 @@
 
 **Make notifications useful to the end user**
 
+Project tracker: https://github.com/orgs/unee-t/projects/2
+
 # How they work
 
 https://media.dev.unee-t.com/2019-02-21/notification-overview.mp4
