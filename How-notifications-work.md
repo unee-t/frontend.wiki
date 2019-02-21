@@ -12,12 +12,39 @@ https://media.dev.unee-t.com/2019-02-21/notification-overview.mp4
 * JSON payload relayed to https://case{{STAGE}}.unee-t.com/api/db-change-message/process?accessToken={{API_ACCESS_TOKEN}} via the lambda function
 * https://github.com/unee-t/frontend/blob/master/imports/api/rest/post-process-db-change-message.js
 * Payloads are inserted into Frontend DB Mongo's messagePayloads
-* https://case.dev.unee-t.com/notification-settings determines whether user opted out. Also user must have verified email.
+* https://case.dev.unee-t.com/notification-settings determines whether user opted out [1]. Also user must have verified email.
 * Email is sent
 
 # When email fails
 
 https://github.com/unee-t/ses2case is a lambda function that takes AWS SES delivery reports and basically tells frontend whether to mark the email as unverified again, to prevent emails.
+
+# [1] Notification settings
+
+The collection **notificationSettingsOverrides** on a global context allows to set rules on a per unit or per case id level for each user:
+
+    "notificationSettings" : {
+                "assignedNewCase" : true,
+                "assignedExistingCase" : true,
+                "invitedToCase" : true,
+                "caseNewMessage" : true,
+                "caseUpdate" : true,
+                "caseUpdate_types" : {
+                        "Solution" : true,
+                        "Deadline" : true,
+                        "StatusResolved" : true
+                },
+                "caseNewMessage_types" : {
+                        "Tenant" : true,
+                        "Owner/Landlord" : true,
+                        "Contractor" : true,
+                        "Management Company" : true,
+                        "Agent" : true
+                },
+                "severityOverrideThreshold" : null
+        },
+ 
+We have a way of granular filtering whether messages become notifications or not.
 
 # Problems
 
